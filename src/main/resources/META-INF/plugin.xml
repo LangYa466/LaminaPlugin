@@ -1,0 +1,62 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>cn.langya.lamina.Lamina</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Lamina</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://furry.luxe">LangYa466</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description>Lamina is a custom language plugin that provides syntax highlighting and code completion support for the .lm file format. This plugin enhances development experience with the Lamina language by providing rich IDE features.</description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- File type and basic language support -->
+        <fileType
+                name="Lamina File"
+                implementationClass="cn.langya.lamina.language.LmFileType"
+                fieldName="INSTANCE"
+                language="lm"
+                extensions="lm"/>
+
+        <!-- Syntax highlighting -->
+        <lang.syntaxHighlighterFactory
+                language="lm"
+                implementationClass="cn.langya.lamina.language.LmSyntaxHighlighterFactory"/>
+
+        <!-- Code completion -->
+        <completion.contributor
+                language="lm"
+                implementationClass="cn.langya.lamina.language.completion.LmCompletionContributor"/>
+
+        <!-- Parser definition -->
+        <lang.parserDefinition
+                language="lm"
+                implementationClass="cn.langya.lamina.language.LmParserDefinition"/>
+
+        <!-- Code formatting -->
+        <lang.formatter
+                language="lm"
+                implementationClass="cn.langya.lamina.language.formatter.LmFormattingModelBuilder"/>
+
+        <!-- Brace matching -->
+        <lang.braceMatcher
+                language="lm"
+                implementationClass="cn.langya.lamina.language.LmBraceMatcher"/>
+
+        <!-- Comment handling -->
+        <lang.commenter
+                language="lm"
+                implementationClass="cn.langya.lamina.language.LmCommenter"/>
+    </extensions>
+</idea-plugin>
